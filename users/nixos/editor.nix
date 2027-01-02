@@ -5,18 +5,33 @@
     defaultEditor = true;
 
     extraPackages = with pkgs; [
+      ast-grep
       nixfmt
       nil
     ];
 
-    languages.language = [
-      {
-        name = "nix";
-        auto-format = true;
-        language-servers = [ "nil" ];
-        formatter.command = "nixfmt";
-      }
-    ];
+    languages = {
+      language-server.ast-grep = {
+        command = "ast-grep";
+        args = [ "lsp" ];
+        required-root-patterns = [
+          "sgconfig.yml"
+          "sgconfig.yaml"
+        ];
+      };
+
+      language = [
+        {
+          name = "nix";
+          auto-format = true;
+          language-servers = [
+            "nil"
+            "ast-grep"
+          ];
+          formatter.command = "nixfmt";
+        }
+      ];
+    };
 
     settings = {
       editor = {

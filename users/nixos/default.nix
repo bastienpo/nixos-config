@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 {
   imports = [
     ./shell.nix
@@ -18,8 +18,15 @@
     enableNushellIntegration = true;
   };
 
+  programs.zoxide = {
+    enable = true;
+    enableNushellIntegration = true;
+  };
+
   programs.bat.enable = true;
   programs.fd.enable = true;
   programs.jq.enable = true;
   programs.ripgrep.enable = true;
+
+  home.packages = [ pkgs.ast-grep ];
 }
